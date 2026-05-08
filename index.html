@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mikael — Claude Code & MCP integrations for teams</title>
+    <meta
+      name="description"
+      content="Independent specialist building production MCP servers and Claude Code workflows. Audit, build, and integrate AI into your team's tools — usually in days, not months."
+    />
+    <meta property="og:title" content="Mikael — Claude Code & MCP integrations" />
+    <meta
+      property="og:description"
+      content="Production MCP servers, Claude Code skills, and AI workflows for teams that have tried to wire Claude in and got stuck."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='14'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+    <style>
+      :root {
+        --bg: #0a0a0a;
+        --surface: #141414;
+        --surface-2: #1c1c1c;
+        --border: #2a2a2a;
+        --text: #f0f0f0;
+        --text-dim: #a0a0a0;
+        --text-faint: #666;
+        --accent: #ff6b35;
+        --accent-dim: #ff9166;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica,
+          Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--accent-dim);
+      }
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header {
+        padding: 32px 0 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .brand {
+        font-family: var(--mono);
+        font-size: 15px;
+        color: var(--text);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .nav {
+        display: flex;
+        gap: 24px;
+        font-size: 14px;
+        color: var(--text-dim);
+      }
+      .nav a {
+        color: var(--text-dim);
+      }
+      .nav a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        padding: 80px 0 64px;
+      }
+      .hero h1 {
+        font-size: 44px;
+        font-weight: 600;
+        line-height: 1.15;
+        margin: 0 0 20px;
+        letter-spacing: -0.02em;
+      }
+      .hero h1 em {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .hero p {
+        font-size: 19px;
+        color: var(--text-dim);
+        max-width: 560px;
+        margin: 0 0 28px;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 15px;
+        border: 1px solid transparent;
+        transition: all 0.15s;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #0a0a0a;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dim);
+        color: #0a0a0a;
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--border);
+      }
+      .btn-secondary:hover {
+        border-color: var(--text-dim);
+      }
+
+      section {
+        padding: 56px 0;
+        border-top: 1px solid var(--border);
+      }
+      h2 {
+        font-size: 13px;
+        font-weight: 600;
+        font-family: var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-faint);
+        margin: 0 0 28px;
+      }
+      h3 {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0 0 8px;
+        letter-spacing: -0.01em;
+      }
+      p {
+        color: var(--text-dim);
+        margin: 0 0 14px;
+      }
+
+      .offer {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        margin-bottom: 16px;
+        transition: border-color 0.15s;
+      }
+      .offer:hover {
+        border-color: var(--text-faint);
+      }
+      .offer-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .offer-price {
+        font-family: var(--mono);
+        font-size: 18px;
+        color: var(--accent);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .offer-meta {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--text-faint);
+        margin-bottom: 14px;
+      }
+      .offer ul {
+        margin: 14px 0 0;
+        padding: 0 0 0 20px;
+        color: var(--text-dim);
+        font-size: 15px;
+      }
+      .offer li {
+        margin-bottom: 6px;
+      }
+
+      .work {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px 28px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        transition: border-color 0.15s;
+      }
+      .work:hover {
+        border-color: var(--text-faint);
+      }
+      .work-text {
+        flex: 1;
+      }
+      .work-name {
+        font-family: var(--mono);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .work-desc {
+        font-size: 14px;
+        color: var(--text-dim);
+        margin: 0;
+      }
+      .work-link {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--text-dim);
+        white-space: nowrap;
+      }
+      .work-link:hover {
+        color: var(--accent);
+      }
+
+      .about p {
+        color: var(--text);
+      }
+
+      .cta-section {
+        text-align: center;
+        padding: 80px 0;
+      }
+      .cta-section h2 {
+        margin-bottom: 12px;
+      }
+      .cta-section p {
+        font-size: 19px;
+        color: var(--text-dim);
+        margin-bottom: 28px;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0;
+        font-size: 13px;
+        color: var(--text-faint);
+        font-family: var(--mono);
+      }
+      footer .container {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      footer a {
+        color: var(--text-faint);
+      }
+      footer a:hover {
+        color: var(--accent);
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 34px;
+        }
+        .hero p {
+          font-size: 17px;
+        }
+        .work {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="brand">mikael<span>.</span>dev</div>
+        <nav class="nav">
+          <a href="#offers">Work with me</a>
+          <a href="#built">Recent work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" style="border-top: none">
+        <div class="container">
+          <h1>
+            I build <em>Claude Code</em> and <em>MCP</em> integrations for
+            teams that got stuck wiring AI into their tools.
+          </h1>
+          <p>
+            Custom MCP servers, Claude Code skills, and end-to-end AI
+            workflows. Production-ready, not prompt-LARP. Most engagements
+            ship in 1–4 weeks.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">Book a 15-min call</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/Mikael661"
+              target="_blank"
+              rel="noopener"
+              >See the code →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="offers">
+        <div class="container">
+          <h2>How we can work together</h2>
+
+          <div class="offer">
+            <div class="offer-head">
+              <h3>Integration Audit</h3>
+              <div class="offer-price">$1,500</div>
+            </div>
+            <div class="offer-meta">1 week · async · written deliverable</div>
+            <p>
+              You're already trying to wire Claude into your stack and it's
+              janky. I review what you have, identify the leverage points,
+              and ship a written report with a prioritized roadmap.
+            </p>
+            <ul>
+              <li>Live walkthrough of your current setup (1 call, recorded)</li>
+              <li>
+                10–15 page audit: what's broken, what's missing, what to build
+              </li>
+              <li>
+                Tool-by-tool recommendations on MCPs, skills, and automations
+              </li>
+              <li>30-day async follow-up for questions</li>
+            </ul>
+          </div>
+
+          <div class="offer">
+            <div class="offer-head">
+              <h3>Custom MCP Server</h3>
+              <div class="offer-price">$5,000</div>
+            </div>
+            <div class="offer-meta">2 weeks · code delivered to your repo</div>
+            <p>
+              You have an internal tool, an API, or a database that Claude
+              should be able to read or operate on. I build the MCP server,
+              ship it to your repo, and pair with your team to wire it into
+              Claude Code.
+            </p>
+            <ul>
+              <li>
+                Discovery call to scope the tool surface (what to expose, what
+                to lock down)
+              </li>
+              <li>
+                Production-grade Node or Python MCP server with tests and docs
+              </li>
+              <li>Claude Code skill or slash command that uses it</li>
+              <li>Deployment guidance + 14-day bug-fix support</li>
+            </ul>
+          </div>
+
+          <div class="offer">
+            <div class="offer-head">
+              <h3>Workflow Buildout</h3>
+              <div class="offer-price">$15,000</div>
+            </div>
+            <div class="offer-meta">4 weeks · end-to-end engagement</div>
+            <p>
+              Pick the workflow your team hates the most — triage, weekly
+              digests, customer onboarding, ops runbooks — and I make Claude
+              do it. Multiple MCPs, custom skills, scheduled jobs, the works.
+            </p>
+            <ul>
+              <li>Workflow discovery + interviews with the team that owns it</li>
+              <li>
+                2–3 custom MCP servers wired to your real systems (Stripe,
+                Linear, Notion, internal APIs, etc.)
+              </li>
+              <li>Claude Code skills + scheduled cron tasks if needed</li>
+              <li>Knowledge transfer doc so your team owns it after I'm out</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="built">
+        <div class="container">
+          <h2>Recent work</h2>
+
+          <a
+            class="work"
+            href="https://github.com/Mikael661/mcp-stripe"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="work-text">
+              <div class="work-name">mcp-stripe</div>
+              <p class="work-desc">
+                Read-only Stripe analytics MCP — MRR, ARR, churn risk, customer
+                dossiers. Where Stripe's official toolkit handles operations,
+                this handles intelligence.
+              </p>
+            </div>
+            <div class="work-link">github →</div>
+          </a>
+
+          <a
+            class="work"
+            href="https://github.com/Mikael661/mcp-notion"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="work-text">
+              <div class="work-name">mcp-notion</div>
+              <p class="work-desc">
+                Read-only Notion MCP with markdown-first page rendering and
+                workspace analytics. Returns clean markdown, not raw API JSON.
+              </p>
+            </div>
+            <div class="work-link">github →</div>
+          </a>
+
+          <a
+            class="work"
+            href="https://github.com/Mikael661/mcp-linear"
+            target="_blank"
+            rel="noopener"
+          >
+            <div class="work-text">
+              <div class="work-name">mcp-linear</div>
+              <p class="work-desc">
+                Read-only Linear MCP for engineering managers. Triage queue,
+                workload reports, stale-issue tracking. Built around real
+                team-lead questions.
+              </p>
+            </div>
+            <div class="work-link">github →</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="container">
+          <h2>Why me</h2>
+          <p>
+            MCP and Claude Code are barely a year old. The pool of engineers
+            who can ship a production MCP server, plug it into Claude, and
+            actually own the failure modes is small. I'm in it. The repos
+            above are public — read the code, judge for yourself.
+          </p>
+          <p>
+            I'm not an agency. No account managers, no decks, no SOWs in
+            triplicate. You email me, we get on a 15-minute call, I send a
+            short scope and a price, and either we're working in 48 hours
+            or I tell you it's not the right fit.
+          </p>
+        </div>
+      </section>
+
+      <section class="cta-section" id="contact">
+        <div class="container">
+          <h2>Get in touch</h2>
+          <p>
+            Tell me what you're trying to build with Claude. I'll reply within
+            24 hours.
+          </p>
+          <a
+            class="btn btn-primary"
+            href="mailto:moinmail01@gmail.com?subject=Claude%20%2F%20MCP%20project"
+            >moinmail01@gmail.com</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div>© 2026 Mikael · independent contractor</div>
+        <div>
+          <a href="https://github.com/Mikael661" target="_blank" rel="noopener"
+            >github</a
+          >
+          ·
+          <a href="https://twitter.com/" target="_blank" rel="noopener">x</a>
+          ·
+          <a
+            href="https://linkedin.com/"
+            target="_blank"
+            rel="noopener"
+            >linkedin</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
